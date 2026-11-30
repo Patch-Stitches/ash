@@ -562,11 +562,11 @@ func (m Model) updateTheme(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case "3":
 		m.applyTheme("purple")
 	case "4":
-		m.applyTheme("eldritch")
+		m.applyTheme("mystic")
 	case "5":
-		m.applyTheme("gruvbox")
+		m.applyTheme("eldritch")
 	case "6":
-		m.applyTheme("dracula")
+		m.applyTheme("sludge")
 	case "7":
 		m.applyTheme("catppuccin-latte")
 	case "8":
