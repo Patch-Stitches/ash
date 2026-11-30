@@ -14,7 +14,7 @@ import (
 
 func (m Model) View() string {
 	if m.width == 0 || m.height == 0 {
-		return "Initializing..."
+		return "Reviving..."
 	}
 
 	if len(m.sheets) == 0 {
@@ -50,11 +50,11 @@ func (m Model) View() string {
 // renderEmpty renders the empty state
 func (m Model) renderEmpty() string {
 	var b strings.Builder
-	b.WriteString(m.styles.Title.Render("📊 Excel TUI v2.0"))
+	b.WriteString(m.styles.Title.Render("Acid Sheets"))
 	b.WriteString("\n\n")
 	b.WriteString(lipgloss.NewStyle().
 		Foreground(theme.GetCurrentTheme().DimText).
-		Render("No data to display"))
+		Render("No bones to scavange..."))
 	b.WriteString("\n\n")
 	b.WriteString(m.styles.Help.Render(m.help.View(m.keys)))
 	return b.String()
@@ -408,16 +408,16 @@ func (m Model) renderSearchBar() string {
 func (m Model) renderDetail() string {
 	sheet := m.sheets[m.currentSheet]
 	if m.cursorRow >= len(sheet.Rows) || m.cursorCol >= len(sheet.Rows[m.cursorRow]) {
-		return m.styles.Modal.Render(m.styles.ModalTitle.Render("Cell Details") + "\n\nNo data")
+		return m.styles.Modal.Render(m.styles.ModalTitle.Render("Cell Spells") + "\n\nNo data")
 	}
 
 	cell := sheet.Rows[m.cursorRow][m.cursorCol]
 	cellRef := ui.ColIndexToLetter(m.cursorCol) + fmt.Sprintf("%d", m.cursorRow+1)
 	t := theme.GetCurrentTheme()
 
-	content := m.styles.ModalTitle.Render("📊 Cell Details") + "\n\n"
+	content := m.styles.ModalTitle.Render("Cell Spells") + "\n\n"
 	content += m.styles.ModalKey.Render("Cell: ") + m.styles.ModalValue.Render(cellRef) + "\n\n"
-	content += m.styles.ModalKey.Render("Value:\n") + m.styles.ModalValue.Render(ui.WrapText(cell.Value, 56)) + "\n\n"
+	content += m.styles.ModalKey.Render("Spell:\n") + m.styles.ModalValue.Render(ui.WrapText(cell.Value, 56)) + "\n\n"
 
 	if cell.Formula != "" {
 		content += m.styles.ModalKey.Render("Formula:\n") + m.styles.ModalValue.Render("="+ui.WrapText(cell.Formula, 55)) + "\n\n"
@@ -427,7 +427,7 @@ func (m Model) renderDetail() string {
 	content += lipgloss.NewStyle().
 		Foreground(t.DimText).
 		Italic(true).
-		Render("\nPress Enter or Esc to close")
+		Render("\nPress Enter or Esc to die")
 
 	return m.styles.Modal.Render(content)
 }
@@ -437,7 +437,7 @@ func (m Model) renderJump() string {
 	t := theme.GetCurrentTheme()
 
 	content := m.styles.ModalTitle.Render("🎯 Jump to Cell") + "\n\n"
-	content += m.styles.ModalKey.Render("Enter cell reference:") + "\n"
+	content += m.styles.ModalKey.Render("Enter cell cursemark:") + "\n"
 	content += m.jumpInput.View() + "\n\n"
 	content += lipgloss.NewStyle().Foreground(t.DimText).Render("Formats:\n")
 	content += lipgloss.NewStyle().Foreground(t.Text).Render("  • A100   (column + row)\n")
@@ -451,7 +451,7 @@ func (m Model) renderJump() string {
 func (m Model) renderExport() string {
 	t := theme.GetCurrentTheme()
 
-	content := m.styles.ModalTitle.Render("💾 Export Sheet") + "\n\n"
+	content := m.styles.ModalTitle.Render("Drop Acid") + "\n\n"
 	content += m.styles.ModalKey.Render("Filename:") + "\n"
 	content += m.exportInput.View() + "\n\n"
 	content += lipgloss.NewStyle().
@@ -502,7 +502,7 @@ func (m Model) renderThemeSelector() string {
 	content += lipgloss.NewStyle().
 		Foreground(t.DimText).
 		Italic(true).
-		Render("\nPress 1-9, 0 to select, Esc to cancel")
+		Render("\nPress 1-9, 0 to ascend, Esc to die")
 
 	modalW := ui.Max(50, ui.Min(m.width-4, 64))
 	return m.styles.Modal.Width(modalW).Render(content)
