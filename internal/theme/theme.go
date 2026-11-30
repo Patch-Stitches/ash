@@ -24,22 +24,22 @@ type Theme struct {
 var (
 	// Available themes inspired by modern design systems
 	themes = map[string]Theme{
-		"catppuccin": {
-			Name:          "Catppuccin Mocha",
-			Primary:       lipgloss.Color("#CBA6F7"),
-			Secondary:     lipgloss.Color("#89DCEB"),
-			Accent:        lipgloss.Color("#A6E3A1"),
-			Text:          lipgloss.Color("#CDD6F4"),
-			DimText:       lipgloss.Color("#6C7086"),
-			Background:    lipgloss.Color("#1E1E2E"),
-			Border:        lipgloss.Color("#313244"),
-			RowHighlight:  lipgloss.Color("#181825"),
-			ColHighlight:  lipgloss.Color("#313244"),
-			CellHighlight: lipgloss.Color("#B4BEFE"),
-			SearchMatch:   lipgloss.Color("#F9E2AF"),
-			Success:       lipgloss.Color("#A6E3A1"),
-			Error:         lipgloss.Color("#F38BA8"),
-			Warning:       lipgloss.Color("#FAB387"),
+		"RedSand": {
+			Name:          "Red Sand",
+			Primary:       lipgloss.Color("#d45b5b"),
+			Secondary:     lipgloss.Color("#d45b5b"),
+			Accent:        lipgloss.Color("#000000"),
+			Text:          lipgloss.Color("#d45b5b"),
+			DimText:       lipgloss.Color("#000000"),
+			Background:    lipgloss.Color("#171313"),
+			Border:        lipgloss.Color("#d45b5b"),
+			RowHighlight:  lipgloss.Color("#514040"),
+			ColHighlight:  lipgloss.Color("#7b4242"),
+			CellHighlight: lipgloss.Color("#d45b5b"),
+			SearchMatch:   lipgloss.Color("#d45b5b"),
+			Success:       lipgloss.Color("#7b4242"),
+			Error:         lipgloss.Color("#d45b5b"),
+			Warning:       lipgloss.Color("#514040"),
 		},
 		"nord": {
 			Name:          "Nord",
@@ -198,12 +198,12 @@ var (
 	}
 
 	// currentTheme is the active theme
-	currentTheme = themes["catppuccin"]
+	currentTheme = themes["Red Sand"]
 )
 
 // GetThemeNames returns all available theme names
 func GetThemeNames() []string {
-	return []string{"catppuccin", "nord", "rose-pine", "tokyo-night", "gruvbox", "dracula", "catppuccin-latte", "solarized-light", "github-light", "one-light"}
+	return []string{"RedSand", "nord", "rose-pine", "tokyo-night", "gruvbox", "dracula", "RedSand", "solarized-light", "github-light", "one-light"}
 }
 
 // SetTheme changes the current theme
