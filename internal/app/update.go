@@ -556,7 +556,7 @@ func (m Model) updateTheme(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case "esc", "q":
 		m.mode = models.ModeNormal
 	case "1":
-		m.applyTheme("catppuccin")
+		m.applyTheme("crimson")
 	case "2":
 		m.applyTheme("nord")
 	case "3":
