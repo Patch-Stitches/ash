@@ -74,7 +74,7 @@ func main() {
 	}
 
 	if len(sheets) == 0 {
-		fmt.Fprintln(os.Stderr, "Error: No sheets found in file")
+		fmt.Fprintln(os.Stderr, "Error: No Acid sheets found in file")
 		os.Exit(1)
 	}
 
@@ -94,8 +94,8 @@ func main() {
 
 func printVersion() {
 	fmt.Printf("vex version %s\n", version)
-	fmt.Println("A beautiful terminal-based Excel and CSV viewer & editor.")
-	fmt.Println("\nProject: https://github.com/CodeOne45/vex-tui")
+	fmt.Println("Cursed Spreadsheets TUI editor.")
+	fmt.Println("\nProject: https://github.com/Patch-Stitches/AcidSheets_Vex-Fork")
 }
 
 func printHelp() {
@@ -103,22 +103,22 @@ func printHelp() {
 	fmt.Println("USAGE:")
 	fmt.Println("  vex [OPTIONS] <file>")
 	fmt.Println("\nARGUMENTS:")
-	fmt.Println("  <file>    Path to Excel (.xlsx, .xlsm, .xls) or CSV file")
+	fmt.Println("  <file>    Path to Sheet (.xlsx, .xlsm, .xls) or CSV file (maybe some blotter paper?)")
 	fmt.Println("\nOPTIONS:")
-	fmt.Println("  -t, --theme <name>        Set color theme (default: crimson)")
+	fmt.Println("  -t, --theme <name>        Pick your poison")
 	fmt.Println("  -d, --delimiter <char>    CSV delimiter (default: auto-detect). Use \\t for tab.")
-	fmt.Println("  --version                 Show version information")
-	fmt.Println("  --help                    Show this help message")
+	fmt.Println("  --version                 Who are you today?")
+	fmt.Println("  --help                    Question this reality")
 	fmt.Println("\nAVAILABLE THEMES:")
 	for _, name := range app.GetThemeNames() {
 		fmt.Printf("  • %s\n", name)
 	}
 	fmt.Println("\nEXAMPLES:")
-	fmt.Println("  vex data.xlsx")
-	fmt.Println("  vex report.csv --theme nord")
-	fmt.Println("  vex data.csv -d ';'")
-	fmt.Println("  vex data.tsv -d '\\t'")
-	fmt.Println("  vex sales.xlsx -t tokyo-night")
+	fmt.Println("  ash data.xlsx")
+	fmt.Println("  ash report.csv --theme nord")
+	fmt.Println("  ash data.csv -d ';'")
+	fmt.Println("  ash data.tsv -d '\\t'")
+	fmt.Println("  ash sales.xlsx -t tokyo-night")
 	fmt.Println("\nKEYBOARD SHORTCUTS:")
 	fmt.Println("  Navigation:  ↑↓←→ / hjkl, PgUp/PgDn, Home/End, gg/G")
 	fmt.Println("  Sheets:      Tab / Shift+Tab")
@@ -134,21 +134,21 @@ func printHelp() {
 }
 
 func printUsage() {
-	fmt.Fprintf(os.Stderr, "vex: missing file argument\n\n")
-	fmt.Fprintf(os.Stderr, "Usage: vex [OPTIONS] <file>\n")
-	fmt.Fprintf(os.Stderr, "Try 'vex --help' for more information.\n")
+	fmt.Fprintf(os.Stderr, "ash: missing file argument\n\n")
+	fmt.Fprintf(os.Stderr, "Usage: ash [OPTIONS] <file>\n")
+	fmt.Fprintf(os.Stderr, "Try 'ash --help' to understand reality.\n")
 }
 
 func validateFile(filename string) error {
 	info, err := os.Stat(filename)
 	if os.IsNotExist(err) {
-		return fmt.Errorf("file '%s' does not exist", filename)
+		return fmt.Errorf("file '%s' does not exist in this plane of existance", filename)
 	}
 	if err != nil {
 		return err
 	}
 	if info.IsDir() {
-		return fmt.Errorf("'%s' is a directory, not a file", filename)
+		return fmt.Errorf("'%s' is a directory, not a file (stop tripping)", filename)
 	}
 	return nil
 }
