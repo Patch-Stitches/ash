@@ -465,14 +465,14 @@ func (m Model) renderExport() string {
 func (m Model) renderThemeSelector() string {
 	t := theme.GetCurrentTheme()
 
-	content := m.styles.ModalTitle.Render("🎨 Select Theme") + "\n\n"
+	content := m.styles.ModalTitle.Render("Pick your Poison") + "\n\n"
 
 	themes := []struct {
 		num  string
 		name string
 		desc string
 	}{
-		{"1", "Catppuccin Mocha", "Soft pastels, gentle on the eyes"},
+		{"1", "Crimson Sheets", "Crimson theme"},
 		{"2", "Nord", "Cool Arctic blues, minimal"},
 		{"3", "Rosé Pine", "Elegant rose tones"},
 		{"4", "Tokyo Night", "Vibrant cyberpunk vibes"},
