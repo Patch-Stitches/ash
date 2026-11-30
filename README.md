@@ -3,7 +3,7 @@
 ## Keyboard Shortcuts
 | Key  | Action |
 | ------------- | ------------- |
-| ... ↑↓←→...  / hjkl  | Move cursor  |
+| ... ↑↓←→ ...  / hjkl  | Move cursor  |
 | Content Cell  | Content Cell  |
 
 
