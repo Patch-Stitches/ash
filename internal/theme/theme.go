@@ -24,7 +24,7 @@ type Theme struct {
 var (
 	// Available themes inspired by modern design systems
 	themes = map[string]Theme{
-		"Crimson": {
+		"crimson": {
 			Name:          "Crimson Sheets",
 			Primary:       lipgloss.Color("#d45b5b"),
 			Secondary:     lipgloss.Color("#000000"),
@@ -41,56 +41,56 @@ var (
 			Error:         lipgloss.Color("#d45b5b"),
 			Warning:       lipgloss.Color("#514040"),
 		},
-		"nord": {
-			Name:          "Nord",
-			Primary:       lipgloss.Color("#88C0D0"),
-			Secondary:     lipgloss.Color("#81A1C1"),
-			Accent:        lipgloss.Color("#A3BE8C"),
-			Text:          lipgloss.Color("#ECEFF4"),
-			DimText:       lipgloss.Color("#4C566A"),
-			Background:    lipgloss.Color("#2E3440"),
-			Border:        lipgloss.Color("#3B4252"),
-			RowHighlight:  lipgloss.Color("#242933"),
-			ColHighlight:  lipgloss.Color("#3B4252"),
-			CellHighlight: lipgloss.Color("#8FBCBB"),
-			SearchMatch:   lipgloss.Color("#EBCB8B"),
-			Success:       lipgloss.Color("#A3BE8C"),
-			Error:         lipgloss.Color("#BF616A"),
-			Warning:       lipgloss.Color("#D08770"),
+		"sand": {
+			Name:          "Red Sand",
+			Primary:       lipgloss.Color("#d7a94d"),
+			Secondary:     lipgloss.Color("#000000"),
+			Accent:        lipgloss.Color("#FFE1A8"),
+			Text:          lipgloss.Color("#d7a94d"),
+			DimText:       lipgloss.Color("#91896a"),
+			Background:    lipgloss.Color("#2a2720"),
+			Border:        lipgloss.Color("#d7a94d"),
+			RowHighlight:  lipgloss.Color("#454138"),
+			ColHighlight:  lipgloss.Color("#a48953"),
+			CellHighlight: lipgloss.Color("#d7a94d"),
+			SearchMatch:   lipgloss.Color("#d7a94d"),
+			Success:       lipgloss.Color("#C9CBA3"),
+			Error:         lipgloss.Color("#723D46"),
+			Warning:       lipgloss.Color("#bf7368"),
 		},
-		"rose-pine": {
-			Name:          "Rosé Pine",
-			Primary:       lipgloss.Color("#EBBCBA"),
-			Secondary:     lipgloss.Color("#9CCFD8"),
-			Accent:        lipgloss.Color("#F6C177"),
-			Text:          lipgloss.Color("#E0DEF4"),
-			DimText:       lipgloss.Color("#6E6A86"),
-			Background:    lipgloss.Color("#191724"),
-			Border:        lipgloss.Color("#26233A"),
-			RowHighlight:  lipgloss.Color("#1F1D2E"),
-			ColHighlight:  lipgloss.Color("#26233A"),
-			CellHighlight: lipgloss.Color("#C4A7E7"),
-			SearchMatch:   lipgloss.Color("#F6C177"),
-			Success:       lipgloss.Color("#9CCFD8"),
-			Error:         lipgloss.Color("#EB6F92"),
-			Warning:       lipgloss.Color("#F6C177"),
+		"purple": {
+			Name:          "Purple Mist",
+			Primary:       lipgloss.Color("#aa7bc7"),
+			Secondary:     lipgloss.Color("#000000"),
+			Accent:        lipgloss.Color("#d9ad66"),
+			Text:          lipgloss.Color("#aa7bc7"),
+			DimText:       lipgloss.Color("#664d75"),
+			Background:    lipgloss.Color("#28202a"),
+			Border:        lipgloss.Color("#aa7bc7"),
+			RowHighlight:  lipgloss.Color("#372c3e"),
+			ColHighlight:  lipgloss.Color("#8f6ea2"),
+			CellHighlight: lipgloss.Color("#aa7bc7"),
+			SearchMatch:   lipgloss.Color("#aa7bc7"),
+			Success:       lipgloss.Color("#d6b05c"),
+			Error:         lipgloss.Color("#c77171"),
+			Warning:       lipgloss.Color("#514040"),
 		},
-		"tokyo-night": {
-			Name:          "Tokyo Night",
-			Primary:       lipgloss.Color("#BB9AF7"),
-			Secondary:     lipgloss.Color("#7DCFFF"),
-			Accent:        lipgloss.Color("#9ECE6A"),
-			Text:          lipgloss.Color("#C0CAF5"),
-			DimText:       lipgloss.Color("#565F89"),
-			Background:    lipgloss.Color("#1A1B26"),
-			Border:        lipgloss.Color("#24283B"),
-			RowHighlight:  lipgloss.Color("#16161E"),
-			ColHighlight:  lipgloss.Color("#24283B"),
-			CellHighlight: lipgloss.Color("#7AA2F7"),
-			SearchMatch:   lipgloss.Color("#E0AF68"),
-			Success:       lipgloss.Color("#9ECE6A"),
-			Error:         lipgloss.Color("#F7768E"),
-			Warning:       lipgloss.Color("#FF9E64"),
+		"eldritch": {
+			Name:          "Eldritch Tomes",
+			Primary:       lipgloss.Color("#66c698"),
+			Secondary:     lipgloss.Color("#000000"),
+			Accent:        lipgloss.Color("#a48cf2"),
+			Text:          lipgloss.Color("#66c698"),
+			DimText:       lipgloss.Color("#46543d"),
+			Background:    lipgloss.Color("#252a20"),
+			Border:        lipgloss.Color("#66c698"),
+			RowHighlight:  lipgloss.Color("#484f41"),
+			ColHighlight:  lipgloss.Color("#6b9a83"),
+			CellHighlight: lipgloss.Color("#66c698"),
+			SearchMatch:   lipgloss.Color("#66c698"),
+			Success:       lipgloss.Color("#74b294"),
+			Error:         lipgloss.Color("#c3686e"),
+			Warning:       lipgloss.Color("#deb478"),
 		},
 		"gruvbox": {
 			Name:          "Gruvbox Dark",
@@ -198,12 +198,12 @@ var (
 	}
 
 	// currentTheme is the active theme
-	currentTheme = themes["Red Sand"]
+	currentTheme = themes["crimson"]
 )
 
 // GetThemeNames returns all available theme names
 func GetThemeNames() []string {
-	return []string{"RedSand", "nord", "rose-pine", "tokyo-night", "gruvbox", "dracula", "RedSand", "solarized-light", "github-light", "one-light"}
+	return []string{"crimson", "sand", "purple", "eldritch", "gruvbox", "dracula", "RedSand", "solarized-light", "github-light", "one-light"}
 }
 
 // SetTheme changes the current theme
