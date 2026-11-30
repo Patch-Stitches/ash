@@ -24,20 +24,20 @@ type Theme struct {
 var (
 	// Available themes inspired by modern design systems
 	themes = map[string]Theme{
-		"RedSand": {
-			Name:          "Red Sand",
+		"Crimson": {
+			Name:          "Crimson Sheets",
 			Primary:       lipgloss.Color("#d45b5b"),
-			Secondary:     lipgloss.Color("#d45b5b"),
-			Accent:        lipgloss.Color("#000000"),
+			Secondary:     lipgloss.Color("#000000"),
+			Accent:        lipgloss.Color("#d9ad66"),
 			Text:          lipgloss.Color("#d45b5b"),
-			DimText:       lipgloss.Color("#000000"),
+			DimText:       lipgloss.Color("#6a3f3f"),
 			Background:    lipgloss.Color("#171313"),
 			Border:        lipgloss.Color("#d45b5b"),
 			RowHighlight:  lipgloss.Color("#514040"),
-			ColHighlight:  lipgloss.Color("#7b4242"),
+			ColHighlight:  lipgloss.Color("#b36c6c"),
 			CellHighlight: lipgloss.Color("#d45b5b"),
 			SearchMatch:   lipgloss.Color("#d45b5b"),
-			Success:       lipgloss.Color("#7b4242"),
+			Success:       lipgloss.Color("#ffba08"),
 			Error:         lipgloss.Color("#d45b5b"),
 			Warning:       lipgloss.Color("#514040"),
 		},
