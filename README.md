@@ -1,6 +1,6 @@
 # Acid Sheets [A.Sh] — Terminal Spreadsheet Editor
 This program is a fork of [Vex-TUI from CodeOne45](https://github.com/CodeOne45/vex-tui). This program had hardcoded themes so I forked it to create new ones, along with some small changed.
-Check [How to make a theme](##How-to-Create-a-Theme) at the end of the readme, feel free to fork this and create your own.
+Check [How to make a theme](#How-to-Create-a-Theme) at the end of the readme, feel free to fork this and create your own.
 
 ### Instalation
 
