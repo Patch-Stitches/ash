@@ -472,10 +472,10 @@ func (m Model) renderThemeSelector() string {
 		name string
 		desc string
 	}{
-		{"1", "Crimson Sheets", "Crimson theme"},
-		{"2", "Nord", "Cool Arctic blues, minimal"},
-		{"3", "Rosé Pine", "Elegant rose tones"},
-		{"4", "Tokyo Night", "Vibrant cyberpunk vibes"},
+		{"1", "Crimson Sheets", "There's blood on your sheets"},
+		{"2", "Red Sand", "Lost in the sands of time"},
+		{"3", "Purple Mist", "Disapear in the midnight mist"},
+		{"4", "Eldritch", "Connect with the old ones"},
 		{"5", "Gruvbox", "Warm retro colors"},
 		{"6", "Dracula", "Classic high contrast"},
 		{"7", "Catppuccin Latte", "Light pastel theme"},
