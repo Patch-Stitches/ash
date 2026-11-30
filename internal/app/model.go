@@ -85,14 +85,14 @@ type colStats struct {
 // NewModel creates a new application model
 func NewModel(filename string, sheets []models.Sheet, themeName string) Model {
 	if !theme.SetTheme(themeName) {
-		theme.SetTheme("catppuccin")
-		themeName = "catppuccin"
+		theme.SetTheme("crimson")
+		themeName = "crimson"
 	}
 
 	styles := ui.InitStyles()
 
 	searchInput := textinput.New()
-	searchInput.Placeholder = "search..."
+	searchInput.Placeholder = "Scavange..."
 	searchInput.CharLimit = 100
 	searchInput.Width = 50
 
