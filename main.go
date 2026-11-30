@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/Patch-Stitches/AcidSheets_Vex-Fork/internal/app"
-	"github.com/Patch-Stitches/AcidSheets_Vex-Fork/internal/loader"
+	"github.com/CodeOne45/vex-tui/internal/app"
+	"github.com/CodeOne45/vex-tui/internal/loader"
 	tea "github.com/charmbracelet/bubbletea"
 )
 
