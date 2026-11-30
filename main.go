@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/CodeOne45/vex-tui/internal/app"
-	"github.com/CodeOne45/vex-tui/internal/loader"
+	"github.com/Patch-Stitches/AcidSheets_Vex-Fork/internal/app"
+	"github.com/Patch-Stitches/AcidSheets_Vex-Fork/internal/loader"
 	tea "github.com/charmbracelet/bubbletea"
 )
 
@@ -15,14 +15,14 @@ var version = "2.1.0"
 var (
 	showVersion  = flag.Bool("version", false, "Show version information")
 	showHelp     = new(bool)
-	themeName    = flag.String("theme", "catppuccin", "Set the color theme")
+	themeName    = flag.String("theme", "crimson", "Set the color theme")
 	csvDelimiter = flag.String("delimiter", "", "CSV delimiter character (e.g. ';', '\\t', '|'). Auto-detected if not set.")
 )
 
 func main() {
 	flag.BoolVar(showHelp, "help", false, "Show help information")
 	flag.BoolVar(showHelp, "h", false, "Show help information (shorthand)")
-	flag.StringVar(themeName, "t", "catppuccin", "Set the color theme (shorthand)")
+	flag.StringVar(themeName, "t", "crimson", "Set the color theme (shorthand)")
 	flag.StringVar(csvDelimiter, "d", "", "CSV delimiter character (shorthand)")
 	flag.Parse()
 
@@ -105,7 +105,7 @@ func printHelp() {
 	fmt.Println("\nARGUMENTS:")
 	fmt.Println("  <file>    Path to Excel (.xlsx, .xlsm, .xls) or CSV file")
 	fmt.Println("\nOPTIONS:")
-	fmt.Println("  -t, --theme <name>        Set color theme (default: catppuccin)")
+	fmt.Println("  -t, --theme <name>        Set color theme (default: crimson)")
 	fmt.Println("  -d, --delimiter <char>    CSV delimiter (default: auto-detect). Use \\t for tab.")
 	fmt.Println("  --version                 Show version information")
 	fmt.Println("  --help                    Show this help message")
