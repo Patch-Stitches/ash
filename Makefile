@@ -1,6 +1,6 @@
 .PHONY: build run clean install test lint fmt help release
 
-BINARY_NAME=vex
+BINARY_NAME=ash
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "2.0.2")
 BUILD_DIR=dist
 GO_FILES=$(shell find . -name '*.go' -type f)
