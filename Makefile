@@ -79,18 +79,6 @@ release: clean
 	@cd $(BUILD_DIR) && sha256sum * > checksums.txt
 	@echo "Release builds created in $(BUILD_DIR)/"
 
-# Tag and push a new release — triggers GitHub Actions to build + publish
-# Usage: make tag VER=v2.1.0
-tag:
-	@if [ -z "$(VER)" ]; then echo "Usage: make tag VER=v2.1.0"; exit 1; fi
-	git tag -a $(VER) -m "Release $(VER)"
-	git push origin $(VER)
-	@echo "✓ Tag $(VER) pushed — GitHub Actions will build and publish automatically."
-
-# Build a local snapshot with goreleaser (no publish)
-snapshot:
-	goreleaser release --snapshot --clean
-
 # Security audit
 audit:
 	@echo "Running security audit..."
