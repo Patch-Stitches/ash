@@ -104,7 +104,7 @@ func (m Model) updateNormal(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 				m.cursorCol = 0
 				m.offsetRow = 0
 				m.offsetCol = 0
-				m.status = models.StatusMsg{Message: "Top of file", Type: models.StatusInfo}
+				m.status = models.StatusMsg{Message: "Top of sheet", Type: models.StatusInfo}
 				return m, nil
 			}
 			// Not a valid sequence, ignore
@@ -128,7 +128,7 @@ func (m Model) updateNormal(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		if m.modified && !m.quitConfirm {
 			m.quitConfirm = true
 			m.status = models.StatusMsg{
-				Message: "Unsaved changes! Press q again to quit without saving, or Ctrl+S to save",
+				Message: "Forgoten curses! Press q again to die without remembering, or Ctrl+S to remember...",
 				Type:    models.StatusWarning,
 			}
 			return m, nil
@@ -189,7 +189,7 @@ func (m Model) updateNormal(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.quitConfirm = false
 		m.cursorRow = sheet.MaxRows - 1
 		m.adjustViewport()
-		m.status = models.StatusMsg{Message: "Bottom of file", Type: models.StatusInfo}
+		m.status = models.StatusMsg{Message: "Bottom of sheet", Type: models.StatusInfo}
 
 	case key.Matches(msg, m.keys.NextSheet):
 		m.quitConfirm = false
@@ -273,7 +273,7 @@ func (m Model) updateNormal(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.quitConfirm = false
 		m.showFormulas = !m.showFormulas
 		if m.showFormulas {
-			m.status = models.StatusMsg{Message: "Showing formulas", Type: models.StatusInfo}
+			m.status = models.StatusMsg{Message: "Showing spells", Type: models.StatusInfo}
 		} else {
 			m.status = models.StatusMsg{Message: "Showing values", Type: models.StatusInfo}
 		}
@@ -327,7 +327,7 @@ func (m Model) updateNormal(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		} else {
 			m.selectEnd = [2]int{m.cursorRow, m.cursorCol}
 			m.status = models.StatusMsg{
-				Message: fmt.Sprintf("Selected %dx%d range - Press v to visualize or Ctrl+A to apply formula",
+				Message: fmt.Sprintf("Selected %dx%d range - Press v to visualize or Ctrl+A to apply spell",
 					abs(m.selectEnd[0]-m.selectStart[0])+1,
 					abs(m.selectEnd[1]-m.selectStart[1])+1),
 				Type: models.StatusSuccess,
@@ -478,11 +478,11 @@ func (m Model) updateSearch(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			if len(m.searchResults) > 0 {
 				m.jumpToSearchResult()
 				m.status = models.StatusMsg{
-					Message: fmt.Sprintf("Found %d results", len(m.searchResults)),
+					Message: fmt.Sprintf("Scavanged %d bones", len(m.searchResults)),
 					Type:    models.StatusSuccess,
 				}
 			} else {
-				m.status = models.StatusMsg{Message: "No results found", Type: models.StatusWarning}
+				m.status = models.StatusMsg{Message: "No bones scavanged", Type: models.StatusWarning}
 			}
 		}
 		m.mode = models.ModeNormal
@@ -670,10 +670,10 @@ func (m *Model) copyCell() {
 			value = "=" + cell.Formula
 		}
 		if err := clipboard.WriteAll(value); err != nil {
-			m.status = models.StatusMsg{Message: "Failed to copy", Type: models.StatusError}
+			m.status = models.StatusMsg{Message: "Failed to clone", Type: models.StatusError}
 		} else {
 			m.status = models.StatusMsg{
-				Message: fmt.Sprintf("Copied: %s", ui.Truncate(value, 30)),
+				Message: fmt.Sprintf("Cloned: %s", ui.Truncate(value, 30)),
 				Type:    models.StatusSuccess,
 			}
 		}
@@ -691,10 +691,10 @@ func (m *Model) copyRow() {
 		}
 		rowText := strings.Join(values, "\t")
 		if err := clipboard.WriteAll(rowText); err != nil {
-			m.status = models.StatusMsg{Message: "Failed to copy row", Type: models.StatusError}
+			m.status = models.StatusMsg{Message: "Failed to clone row", Type: models.StatusError}
 		} else {
 			m.status = models.StatusMsg{
-				Message: fmt.Sprintf("Copied row %d (%d cells)", m.cursorRow+1, len(values)),
+				Message: fmt.Sprintf("Cloned row %d (%d cells)", m.cursorRow+1, len(values)),
 				Type:    models.StatusSuccess,
 			}
 		}
@@ -732,10 +732,10 @@ func (m *Model) copyRange() {
 
 	rangeText := strings.Join(rows, "\n")
 	if err := clipboard.WriteAll(rangeText); err != nil {
-		m.status = models.StatusMsg{Message: "Failed to copy range", Type: models.StatusError}
+		m.status = models.StatusMsg{Message: "Failed to clone range", Type: models.StatusError}
 	} else {
 		m.status = models.StatusMsg{
-			Message: fmt.Sprintf("Copied %dx%d range", endRow-startRow+1, endCol-startCol+1),
+			Message: fmt.Sprintf("Cloned %dx%d range", endRow-startRow+1, endCol-startCol+1),
 			Type:    models.StatusSuccess,
 		}
 	}
@@ -760,12 +760,12 @@ func (m *Model) exportSheet(filename string) {
 
 	if err != nil {
 		m.status = models.StatusMsg{
-			Message: fmt.Sprintf("Export failed: %v", err),
+			Message: fmt.Sprintf("Channel failed: %v", err),
 			Type:    models.StatusError,
 		}
 	} else {
 		m.status = models.StatusMsg{
-			Message: fmt.Sprintf("✓ Exported to %s", filename),
+			Message: fmt.Sprintf("✓ Channelled to %s", filename),
 			Type:    models.StatusSuccess,
 		}
 	}
@@ -873,14 +873,14 @@ func (m *Model) exportChartImage() {
 
 	if err := cmd.Run(); err != nil {
 		m.status = models.StatusMsg{
-			Message: fmt.Sprintf("Export failed: %v", err),
+			Message: fmt.Sprintf("Channel failed: %v", err),
 			Type:    models.StatusError,
 		}
 		return
 	}
 
 	m.status = models.StatusMsg{
-		Message: fmt.Sprintf("✓ Saved %s", outFile),
+		Message: fmt.Sprintf("✓ Channeled %s", outFile),
 		Type:    models.StatusSuccess,
 	}
 }
