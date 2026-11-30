@@ -92,39 +92,39 @@ var (
 			Error:         lipgloss.Color("#c3686e"),
 			Warning:       lipgloss.Color("#deb478"),
 		},
-		"gruvbox": {
-			Name:          "Gruvbox Dark",
-			Primary:       lipgloss.Color("#D3869B"),
-			Secondary:     lipgloss.Color("#83A598"),
-			Accent:        lipgloss.Color("#B8BB26"),
-			Text:          lipgloss.Color("#EBDBB2"),
-			DimText:       lipgloss.Color("#928374"),
-			Background:    lipgloss.Color("#282828"),
-			Border:        lipgloss.Color("#3C3836"),
-			RowHighlight:  lipgloss.Color("#1D2021"),
-			ColHighlight:  lipgloss.Color("#3C3836"),
-			CellHighlight: lipgloss.Color("#FABD2F"),
-			SearchMatch:   lipgloss.Color("#FE8019"),
-			Success:       lipgloss.Color("#B8BB26"),
-			Error:         lipgloss.Color("#FB4934"),
-			Warning:       lipgloss.Color("#FABD2F"),
+		"sludge": {
+			Name:          "Sludge Pool",
+			Primary:       lipgloss.Color("#84a98c"),
+			Secondary:     lipgloss.Color("#000000"),
+			Accent:        lipgloss.Color("#000000"),
+			Text:          lipgloss.Color("#84a98c"),
+			DimText:       lipgloss.Color("#46543d"),
+			Background:    lipgloss.Color("#131a19"),
+			Border:        lipgloss.Color("#84a98c"),
+			RowHighlight:  lipgloss.Color("#202e2c"),
+			ColHighlight:  lipgloss.Color("#52796f"),
+			CellHighlight: lipgloss.Color("#66c698"),
+			SearchMatch:   lipgloss.Color("#5ea382"),
+			Success:       lipgloss.Color("#5ea382"),
+			Error:         lipgloss.Color("#bb8585"),
+			Warning:       lipgloss.Color("#bba985"),
 		},
-		"dracula": {
-			Name:          "Dracula",
-			Primary:       lipgloss.Color("#BD93F9"),
-			Secondary:     lipgloss.Color("#8BE9FD"),
-			Accent:        lipgloss.Color("#50FA7B"),
-			Text:          lipgloss.Color("#F8F8F2"),
-			DimText:       lipgloss.Color("#6272A4"),
-			Background:    lipgloss.Color("#282A36"),
-			Border:        lipgloss.Color("#44475A"),
-			RowHighlight:  lipgloss.Color("#21222C"),
-			ColHighlight:  lipgloss.Color("#44475A"),
-			CellHighlight: lipgloss.Color("#FFB86C"),
-			SearchMatch:   lipgloss.Color("#F1FA8C"),
-			Success:       lipgloss.Color("#50FA7B"),
-			Error:         lipgloss.Color("#FF5555"),
-			Warning:       lipgloss.Color("#FFB86C"),
+		"mystic": {
+			Name:          "Mystic Night",
+			Primary:       lipgloss.Color("#90708c"),
+			Secondary:     lipgloss.Color("#000000"),
+			Accent:        lipgloss.Color("#000000"),
+			Text:          lipgloss.Color("#90708c"),
+			DimText:       lipgloss.Color("#725a6f"),
+			Background:    lipgloss.Color("#241d23"),
+			Border:        lipgloss.Color("#90708c"),
+			RowHighlight:  lipgloss.Color("#463b44"),
+			ColHighlight:  lipgloss.Color("#665264"),
+			CellHighlight: lipgloss.Color("#90708c"),
+			SearchMatch:   lipgloss.Color("#635380"),
+			Success:       lipgloss.Color("#869973"),
+			Error:         lipgloss.Color("#997373"),
+			Warning:       lipgloss.Color("#bbb393"),
 		},
 		// Light themes
 		"catppuccin-latte": {
@@ -203,7 +203,7 @@ var (
 
 // GetThemeNames returns all available theme names
 func GetThemeNames() []string {
-	return []string{"crimson", "sand", "purple", "eldritch", "gruvbox", "dracula", "RedSand", "solarized-light", "github-light", "one-light"}
+	return []string{"crimson", "sand", "purple", "eldritch", "sludge", "mystic", "catppuccin-latte", "solarized-light", "github-light", "one-light"}
 }
 
 // SetTheme changes the current theme
