@@ -118,6 +118,19 @@ vex --help                       # show all options
 
 Auto-recalculates on every edit. Formula references auto-adjust when applied to a range.
 
+## Dark Themes
+| Themes  | Changes | Color |
+| ------------- | ------------- | ------------- |
+| `Crimson Sheets` | There is blood on your Sheets | Red |
+| `Red Sand` | Lost in the sands of time | Yellow |
+| `Purple Mist` | Disapear in the midnight mist | Purple |
+| `Eldritch Tomes` | Channel the old ones | Green |
+| `Sludge Pool` | Dive into the Acid Sludge | Green |
+| `Mystic Night` | Hear the night wisper spells | Purple |
+
+## Light Themes
+Still in the making...
+
 ---
 
 ## How to Create a Theme
@@ -129,7 +142,7 @@ git clone https://github.com/Patch-Stitches/ash
 ```
 
 2 - Edit the following files:
-| File Location  | Changes |
+| File Location  | Changes | 
 | ------------- | ------------- |
 | `/internal/theme/theme.go` | Colors (Start in line 26) |
 | `/internal/app/view.go` | Theme changer labels (Start in line 475) |
