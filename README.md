@@ -16,12 +16,12 @@ sudo mv ash /usr/local/bin/
 ## 📖 Usage
 
 ```bash
-vex data.xlsx                    # open Excel file
-vex report.csv                   # open CSV (delimiter auto-detected)
-vex data.csv -d ';'              # explicit semicolon delimiter
-vex data.tsv -d '\t'             # tab-separated
-vex file.xlsx --theme nord       # start with a specific theme
-vex --help                       # show all options
+ash data.xlsx                    # open Excel file
+ash report.csv                   # open CSV (delimiter auto-detected)
+ash data.csv -d ';'              # explicit semicolon delimiter
+ash data.tsv -d '\t'             # tab-separated
+ash file.xlsx --theme nord       # start with a specific theme
+ash --help                       # show all options
 ```
 
 ---
